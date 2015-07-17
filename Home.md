@@ -208,7 +208,7 @@ Now we can plot the mean and variance
 
 We can observe
 
-    * mean is close to 0 and variance is close to 1, indicating the random number generator is correct
-    * standard deviation of mean goes down as sample size increases, which matches the theoretical results
+  * mean is close to 0 and variance is close to 1, indicating the random number generator is correct
+  * standard deviation of mean goes down as sample size increases, which matches the theoretical results
 
 If you do not like matplotlib and NumPy, you may save the result to a text file and use your favorite software (Excel / Matlab) to draw figures.
