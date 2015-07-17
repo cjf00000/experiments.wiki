@@ -20,6 +20,12 @@ To use experiments, you need
  * A shared file system across all nodes (such as NFS), for multi-machine parallelism
  * (Optional) [matplotlib](http://matplotlib.org/) and [NumPy](http://matplotlib.org/), for plotting and analyzing data
 
+To do an experiment, you only need to
+
+ * Write a configuration file
+ * Edit your program according to the Experiments output format
+ * Write some simple python scripts to analyse data and create plots
+
 Getting Started
 ----
 
