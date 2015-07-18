@@ -63,7 +63,7 @@ The program takes one argument: the number of samples, generate some samples and
 
     <variable 1> <value> <variable 2> <value> ... <variable n> <value> <field name> <value>
 
-Each result entry is a <key, value> pair, where 
+Each result entry is a \<key, value\> pair, where 
 
     key: argument 1:value, ..., argument n: value, variable 1: value, ..., variable n: value, name: field name
     value: a real number
@@ -152,7 +152,7 @@ Generally Experiments provides result analysis functionality via a Result object
         config_file_name = sys.argv[1]
         result = analyse.get_result(config_file_name)
 
-result is a dictionary of key-value pairs as we stated in the Task section. The dictionary can be accessed by result.data
+result is a dictionary of \<key, value\> pairs as we stated in the Task section. The dictionary can be accessed by result.data
 
     >>> result.data
     {(('id', 54.0), (u'n', 80), ('name', 'value'), (u'run', 8)): 0.293597, 
