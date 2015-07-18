@@ -4,13 +4,13 @@ Documentation
 Overview
 ----
 
-Suppose you have a program which takes some arguments and produce some results, for instance, a SVM program which takes the regularization parameter C and output cross validation accuracy. You often want to try a lot of different argument configurations and do some analysis. It is bad to do it manually because
+Suppose you have a program that takes some arguments as inputs, and produces some result such as an SVM implementation which takes the regularization parameter C and outputs cross validation accuracy. You often want to try a lot of different argument configurations and do some analysis. It is bad to do it manually because
 
  * It is annoying to write scripts again and again for many slightly different tasks
  * It is *inefficient*: simple scripts cannot utilize the power of many worker nodes and cores
  * Sometimes you want to perform very simple analysis such as computing the mean and standard deviation across all runs for each argument configuration but it is very annoying to do this
 
-Experiments is a tool to do experiments *automatically*, which can
+Experiments is a tool to do such experiments *automatically*, and it can
 
  * Do the experiments in parallel on multiple machines
  * Help analyze data via a Map-Reduce based analysis module
@@ -34,7 +34,8 @@ Getting Started
 Just `git clone https://github.com/cjf00000/experiments.git` and put the experiments folder in a shared storage. I put it in `/home/lijm/jianfei/experiments`, where my `/home` is a globally shared NFS.
 
 ### Task
-Assuming you want to do some experiments with a program which generate some Gaussian random numbers for a given sample size. You want to try different sample size, for each sample size run the program multiple times, and report the mean and standard deviation for the mean and variance at each sample size. 
+
+As an example, let's try the experiments toolbox with a program which generates some Gaussian random numbers for a given sample size. Let's assume that our task is to get different sample sizes, for each sample size run the program multiple times, and report the mean and standard deviation for the mean and variance at each sample size. 
 
     import random, sys, time
 
@@ -45,7 +46,7 @@ Assuming you want to do some experiments with a program which generate some Gaus
 
     time.sleep(5)
 
-The program takes one argument: the number of samples, generate some samples and then sleep 5 seconds to simulate a more realistic (slow) workload. It will generate output with this format
+The program takes one argument: the number of samples, generate some samples and then sleep 5 seconds to simulate a more realistic (slow) workload. It will generate output in this format
 
     id 0 value -0.263906
     id 1 value -0.915202
@@ -62,18 +63,18 @@ The program takes one argument: the number of samples, generate some samples and
 
     <variable 1> <value> <variable 2> <value> ... <variable n> <value> <field name> <value>
 
-Each result entry is a key value pair, where 
+Each result entry is a <key, value> pair, where 
 
     key: argument 1:value, ..., argument n: value, variable 1: value, ..., variable n: value, name: field name
     value: a real number
 
-The reason we have variables is program may generate a series of results, such as n random numbers, or training accuracy per each iteration, etc. 
+The reason we have variables is that the program may generate a series of results, such as n random numbers, or training accuracy per each iteration, etc. 
 
-By default, Experiments collects output from stdout. You may also let Experiments collect output from a file, by accepting an additional argument for output file path, and slightly change the configuration file. See `examples/gaussian-fileout` for an example.
+By default, Experiments collects output from stdout. You may also let Experiments collect output from a file, by accepting an additional argument for output file path, and slightly changing the configuration file. See `examples/gaussian-fileout` for an example.
 
 ###Configuration
 
-Now write a configuration file
+The configuration file is of the format:
 
     {
         "name": "gaussian",
@@ -85,15 +86,15 @@ Now write a configuration file
         "command": ["python", "/home/lijm/jianfei/experiments/examples/gaussian/gaussian.py", "$n"]
     }
 
-This is basically a json file. 
+This is basically a json file, where:  
 
  * name: name of experiments
  * variables: free arguments and their range
  * command: command to run the program, Experiments will substitute $variables with the actual value in the experiments
 
-Absolute path is needed for the program and input data.
+Note that the absolute path is needed for the program and input data.
 
-### Run the experiment
+### Running the experiment
 
 At this moment your directory tree should look like this
 
@@ -117,19 +118,19 @@ First we start the Experiments server
 
     ./experiment-server examples/gaussian/config.json
 
-You will see a progress bar as well as estimated time remaining. 
+You will see a progress bar as well as the estimated time remaining. 
 
 Then start the Experiments worker: we have one 12 core machine, so we use a for-loop to spawn 12 workers. If you have multiple machines, do this on every machine so that you can spawn 12 workers per machine.
 
     for ((i=0; i<12; i++)); do ./experiment-worker examples/gaussian/config.json & done
 
-Now you will monitor the progress of the experiments. Both server and worker can be interrupted meanwhile and the progress with resume automatically when you run server/worker again. Wait for the experiments to finish
+Now you can monitor the progress of the experiments. Both the server and worker can be paused and the progress resumes automatically when you run server/worker again. 
 
     gaussian: 100/100 (100%) Time: 00:01:02
 
 62 seconds are used. Since we are running 100 experiments with 5 seconds each, the speedup is 500/62 = 8 using 12 cores.
 
-You can see a `gaussian` folder generated, which is the experimental results. If you want rerun the experiment simply delete this folder.
+You can see a `gaussian` folder that is generated in your current directory, which contains the experimental results. If you want rerun the experiment simply delete this folder.
 
 Analyze the results
 ----
