@@ -69,7 +69,7 @@ Each result entry is a key value pair, where
 
 The reason we have variables is program may generate a series of results, such as n random numbers, or training accuracy per each iteration, etc. 
 
-By default, Experiments collects output from stdout. You may also let Experiments collects output from a file, by accepting an additional argument for output file path, and slightly change the configuration file. See `examples/gaussian-fileout` for an example.
+By default, Experiments collects output from stdout. You may also let Experiments collect output from a file, by accepting an additional argument for output file path, and slightly change the configuration file. See `examples/gaussian-fileout` for an example.
 
 ###Configuration
 
