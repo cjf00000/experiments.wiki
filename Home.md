@@ -129,10 +129,10 @@ Now you will monitor the progress of the experiments. Both server and worker can
 
 62 seconds are used. Since we are running 100 experiments with 5 seconds each, the speedup is 500/62 = 8 using 12 cores.
 
+You can see a `gaussian` folder generated, which is the experimental results. If you want rerun the experiment simply delete this folder.
+
 Analyze the results
 ----
-
-You can see a `gaussian` folder generated, which is the experimental results. If you want rerun the experiment simply delete this folder.
 
 Experiments provides a simply python interface to explore the data. 
 
